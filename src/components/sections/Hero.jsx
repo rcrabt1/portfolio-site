@@ -3,8 +3,8 @@ import { motion } from 'framer-motion'
 const stats = [
   { value: '14+', label: 'Years' },
   { value: '6', label: 'Industries' },
-  { value: '6', label: 'PMs led across 5 pods' },
-  { value: '2', label: 'AI agentic experiences shipped' },
+  { value: '12', label: 'PMs led across 5 products' },
+  { value: '2', label: 'Agentic experiences built 0-1' },
 ]
 
 export default function Hero() {
