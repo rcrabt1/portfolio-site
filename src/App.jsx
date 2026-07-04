@@ -3,6 +3,7 @@ import Navbar from './components/layout/Navbar'
 import Hero from './components/sections/Hero'
 import About from './components/sections/About'
 import Testimonials from './components/sections/Testimonials'
+import Portfolio from './components/sections/Portfolio'
 import EditAbout from './pages/EditAbout'
 
 function Home() {
@@ -12,6 +13,7 @@ function Home() {
       <Hero />
       <About />
       <Testimonials />
+      <Portfolio />
     </>
   )
 }
