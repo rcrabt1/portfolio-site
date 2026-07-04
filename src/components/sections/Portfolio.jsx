@@ -8,7 +8,7 @@ const projects = [
       'Field supervisors documented safety observations on paper, so trends across crews were invisible until it was too late.',
     metrics: ['4,000 field workers equipped', '$4M annual savings', '$700k investment'],
     tech: ['React', 'Supabase', 'Recharts'],
-    demoUrl: 'https://field-safety-app.vercel.app',
+    demoUrl: 'https://observations.ryancrabtree.me',
   },
 ]
 
