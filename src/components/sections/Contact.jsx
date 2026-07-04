@@ -26,7 +26,7 @@ export default function Contact() {
 
       if (!res.ok) {
         setStatus('error')
-        setErrorMessage(data.error || 'Something went wrong — try again.')
+        setErrorMessage(data.error || 'Something went wrong. Try again.')
         return
       }
 
@@ -34,7 +34,7 @@ export default function Contact() {
       setForm({ name: '', email: '', message: '' })
     } catch {
       setStatus('error')
-      setErrorMessage('Network error — try again.')
+      setErrorMessage('Network error. Try again.')
     }
   }
 
@@ -50,7 +50,7 @@ export default function Contact() {
 
         {status === 'sent' ? (
           <p className="font-body text-sage text-center">
-            Thanks for reaching out — I'll get back to you soon.
+            Thanks for reaching out. I'll get back to you soon.
           </p>
         ) : (
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">

@@ -45,10 +45,10 @@ export default function EditAbout() {
       }
 
       setStatus('saved')
-      setMessage('Saved — the About section is now updated.')
+      setMessage('Saved. The About section is now updated.')
     } catch {
       setStatus('error')
-      setMessage('Network error — try again.')
+      setMessage('Network error. Try again.')
     }
   }
 
@@ -57,7 +57,7 @@ export default function EditAbout() {
       <div className="max-w-2xl mx-auto px-6 py-16">
         <h1 className="font-display text-3xl text-charcoal mb-2">Edit About Section</h1>
         <p className="font-body text-sm text-charcoal/60 mb-8">
-          Paragraphs are separated by a blank line. Changes go live immediately — no redeploy needed.
+          Paragraphs are separated by a blank line. Changes go live immediately, no redeploy needed.
         </p>
 
         <form onSubmit={handleSave} className="flex flex-col gap-4">

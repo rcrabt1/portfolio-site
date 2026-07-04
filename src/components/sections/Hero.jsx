@@ -4,7 +4,7 @@ const stats = [
   { value: '14+', label: 'Years' },
   { value: '6', label: 'Industries' },
   { value: '12', label: 'PMs led across 5 products' },
-  { value: '2', label: 'Agentic experiences built 0-1' },
+  { value: '2', label: 'Agentic experiences built 0 to 1' },
 ]
 
 export default function Hero() {
@@ -37,7 +37,7 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="font-body text-lg text-offwhite/80 max-w-xl mx-auto mb-10"
         >
-          I build products that make broken experiences make sense — for field
+          I build products that make broken experiences make sense for field
           crews, patients, and everyone in between.
         </motion.p>
 
