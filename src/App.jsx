@@ -4,6 +4,8 @@ import Hero from './components/sections/Hero'
 import About from './components/sections/About'
 import Testimonials from './components/sections/Testimonials'
 import Portfolio from './components/sections/Portfolio'
+import Contact from './components/sections/Contact'
+import Footer from './components/layout/Footer'
 import EditAbout from './pages/EditAbout'
 
 function Home() {
@@ -14,6 +16,8 @@ function Home() {
       <About />
       <Testimonials />
       <Portfolio />
+      <Contact />
+      <Footer />
     </>
   )
 }
