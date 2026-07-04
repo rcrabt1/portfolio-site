@@ -9,9 +9,11 @@ export default function Navbar() {
     <header className="sticky top-0 z-50 bg-charcoal">
       <nav className="max-w-6xl mx-auto flex items-center justify-between px-6 py-4">
         <a href="#top" className="flex items-center gap-3">
-          <span className="w-9 h-9 rounded-full bg-sage flex items-center justify-center font-body font-medium text-offwhite text-sm">
-            RC
-          </span>
+          <img
+            src="/avatar.jpg"
+            alt="Ryan Crabtree"
+            className="w-9 h-9 rounded-full object-cover border border-sage/40"
+          />
           <span className="font-body font-medium text-offwhite">Ryan Crabtree</span>
         </a>
 
