@@ -1,0 +1,21 @@
+@import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap');
+
+@theme {
+  --color-charcoal: #1c2128;
+  --color-charcoal-footer: #141a20;
+  --color-sage: #6b8f71;
+  --color-gold: #c9b560;
+  --color-offwhite: #f5f4f0;
+  --color-hairline: #ddd9d2;
+
+  --font-display: 'EB Garamond', serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+  margin: 0;
+  background: var(--color-offwhite);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+}
