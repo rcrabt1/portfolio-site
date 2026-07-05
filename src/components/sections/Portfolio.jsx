@@ -20,19 +20,17 @@ const projects = [
   },
 ]
 
-function CaseStudySection({ label, children }) {
-  return (
-    <div className="mb-6 last:mb-0">
-      <p className="font-body text-xs font-medium uppercase tracking-widest text-sage mb-2">
-        {label}
-      </p>
-      <p className="font-body text-sm text-charcoal/80 leading-relaxed">{children}</p>
-    </div>
-  )
-}
+const TABS = [
+  { key: 'problem', label: 'Problem' },
+  { key: 'role', label: 'Role' },
+  { key: 'process', label: 'Process' },
+  { key: 'outcome', label: 'Outcome' },
+  { key: 'reflection', label: 'Reflection' },
+]
 
 function ProjectCard({ project }) {
   const [expanded, setExpanded] = useState(false)
+  const [activeTab, setActiveTab] = useState(TABS[0].key)
 
   return (
     <motion.div
@@ -40,7 +38,7 @@ function ProjectCard({ project }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.25 }}
-      className="bg-white rounded-2xl border border-hairline p-7"
+      className="bg-white rounded-2xl border border-hairline p-6 sm:p-7"
     >
       <p className="font-body text-xs uppercase tracking-widest text-sage mb-2">
         {project.company}
@@ -57,23 +55,49 @@ function ProjectCard({ project }) {
             transition={{ duration: 0.25 }}
             className="overflow-hidden"
           >
-            <CaseStudySection label="Problem">{project.problem}</CaseStudySection>
-            <CaseStudySection label="Role">{project.role}</CaseStudySection>
-            <CaseStudySection label="Process">{project.process}</CaseStudySection>
-            <CaseStudySection label="Outcome">
-              {project.outcome}
-              <ul className="flex flex-wrap gap-2 mt-4">
-                {project.metrics.map((metric) => (
-                  <li
-                    key={metric}
-                    className="font-body text-xs text-charcoal bg-offwhite border border-hairline rounded-full px-3 py-1"
-                  >
-                    {metric}
-                  </li>
-                ))}
-              </ul>
-            </CaseStudySection>
-            <CaseStudySection label="Reflection">{project.reflection}</CaseStudySection>
+            <div className="flex gap-x-1 border-b border-hairline mb-4">
+              {TABS.map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setActiveTab(tab.key)}
+                  className={`font-body text-[11px] font-medium uppercase pb-2 border-b-2 whitespace-nowrap transition-colors ${
+                    activeTab === tab.key
+                      ? 'text-sage border-sage'
+                      : 'text-charcoal/40 border-transparent hover:text-charcoal/70'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeTab}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.15 }}
+              >
+                <p className="font-body text-sm text-charcoal/80 leading-relaxed">
+                  {project[activeTab]}
+                </p>
+
+                {activeTab === 'outcome' && (
+                  <ul className="flex flex-wrap gap-2 mt-4">
+                    {project.metrics.map((metric) => (
+                      <li
+                        key={metric}
+                        className="font-body text-xs text-charcoal bg-offwhite border border-hairline rounded-full px-3 py-1"
+                      >
+                        {metric}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </motion.div>
+            </AnimatePresence>
           </motion.div>
         ) : (
           <p className="font-body text-sm text-charcoal/70 leading-relaxed mb-5">
@@ -87,7 +111,10 @@ function ProjectCard({ project }) {
       <div className="flex items-center gap-6">
         <button
           type="button"
-          onClick={() => setExpanded((v) => !v)}
+          onClick={() => {
+            setExpanded((v) => !v)
+            setActiveTab(TABS[0].key)
+          }}
           className="font-body text-sm font-medium text-sage hover:opacity-80 transition-opacity"
         >
           {expanded ? 'Show less' : 'Read case study'} →
