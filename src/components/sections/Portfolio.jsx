@@ -13,7 +13,7 @@ const projects = [
     outcome:
       'The tool now equips 4,000 field workers across the six state footprint. Paper checklists became structured digital observations feeding directly into trend reporting, and the company is saving an estimated $4M a year against a $700k investment.',
     metrics: ['4,000 field workers equipped', '$4M annual savings', '$700k investment'],
-    tech: ['React', 'Supabase', 'Recharts'],
+    builtWith: ['Native iOS and Android apps'],
     demoUrl: 'https://observations.ryancrabtree.me',
   },
 ]
@@ -85,7 +85,9 @@ function ProjectCard({ project }) {
         </motion.div>
       </AnimatePresence>
 
-      <p className="font-body text-xs text-charcoal/50 mt-6 mb-4">{project.tech.join(' · ')}</p>
+      <p className="font-body text-xs text-charcoal/50 mt-6 mb-4">
+        {project.builtWith.join(' · ')}
+      </p>
 
       <a
         href={project.demoUrl}
