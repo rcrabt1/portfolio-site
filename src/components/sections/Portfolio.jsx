@@ -26,7 +26,6 @@ const TABS = [
 ]
 
 function ProjectCard({ project }) {
-  const [expanded, setExpanded] = useState(false)
   const [activeTab, setActiveTab] = useState(TABS[0].key)
 
   return (
@@ -42,89 +41,60 @@ function ProjectCard({ project }) {
       </p>
       <h3 className="font-display text-2xl text-charcoal mb-3">{project.name}</h3>
 
-      <AnimatePresence initial={false}>
-        {expanded ? (
-          <motion.div
-            key="expanded"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25 }}
-            className="overflow-hidden"
+      <div className="flex flex-wrap gap-y-1 mb-4">
+        {TABS.map((tab) => (
+          <button
+            key={tab.key}
+            type="button"
+            onClick={() => setActiveTab(tab.key)}
+            className={`font-body text-[11px] font-medium uppercase whitespace-nowrap px-1 py-1 rounded-full transition-colors ${
+              activeTab === tab.key
+                ? 'bg-sage text-offwhite'
+                : 'text-charcoal/40 hover:text-charcoal/70'
+            }`}
           >
-            <div className="flex flex-wrap gap-y-1 mb-4">
-              {TABS.map((tab) => (
-                <button
-                  key={tab.key}
-                  type="button"
-                  onClick={() => setActiveTab(tab.key)}
-                  className={`font-body text-[11px] font-medium uppercase whitespace-nowrap px-1 py-1 rounded-full transition-colors ${
-                    activeTab === tab.key
-                      ? 'bg-sage text-offwhite'
-                      : 'text-charcoal/40 hover:text-charcoal/70'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
-            </div>
+            {tab.label}
+          </button>
+        ))}
+      </div>
 
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeTab}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.15 }}
-              >
-                <p className="font-body text-sm text-charcoal/80 leading-relaxed">
-                  {project[activeTab]}
-                </p>
-
-                {activeTab === 'outcome' && (
-                  <ul className="flex flex-wrap gap-2 mt-4">
-                    {project.metrics.map((metric) => (
-                      <li
-                        key={metric}
-                        className="font-body text-xs text-charcoal bg-offwhite border border-hairline rounded-full px-3 py-1"
-                      >
-                        {metric}
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </motion.div>
-            </AnimatePresence>
-          </motion.div>
-        ) : (
-          <p className="font-body text-sm text-charcoal/70 leading-relaxed mb-5">
-            {project.problem}
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={activeTab}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.15 }}
+        >
+          <p className="font-body text-sm text-charcoal/80 leading-relaxed">
+            {project[activeTab]}
           </p>
-        )}
+
+          {activeTab === 'outcome' && (
+            <ul className="flex flex-wrap gap-2 mt-4">
+              {project.metrics.map((metric) => (
+                <li
+                  key={metric}
+                  className="font-body text-xs text-charcoal bg-offwhite border border-hairline rounded-full px-3 py-1"
+                >
+                  {metric}
+                </li>
+              ))}
+            </ul>
+          )}
+        </motion.div>
       </AnimatePresence>
 
       <p className="font-body text-xs text-charcoal/50 mt-6 mb-4">{project.tech.join(' · ')}</p>
 
-      <div className="flex items-center gap-6">
-        <button
-          type="button"
-          onClick={() => {
-            setExpanded((v) => !v)
-            setActiveTab(TABS[0].key)
-          }}
-          className="font-body text-sm font-medium text-sage hover:opacity-80 transition-opacity"
-        >
-          {expanded ? 'Show less' : 'Read case study'} →
-        </button>
-        <a
-          href={project.demoUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="font-body text-sm font-medium text-sage hover:opacity-80 transition-opacity"
-        >
-          View live demo →
-        </a>
-      </div>
+      <a
+        href={project.demoUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="font-body text-sm font-medium text-sage hover:opacity-80 transition-opacity"
+      >
+        View live demo →
+      </a>
     </motion.div>
   )
 }
