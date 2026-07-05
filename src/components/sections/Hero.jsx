@@ -37,15 +37,15 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.2 }}
           className="font-body text-lg text-offwhite/80 max-w-xl mx-auto mb-10"
         >
-          I build products that make broken experiences make sense for field
-          crews, patients, and everyone in between.
+          Product leader obsessed with why people really behave the way they
+          do.
         </motion.p>
 
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16"
+          className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-4"
         >
           <a
             href="#work"
@@ -62,6 +62,18 @@ export default function Hero() {
             Connect on LinkedIn
           </a>
         </motion.div>
+
+        <motion.a
+          href="/resume.pdf"
+          target="_blank"
+          rel="noreferrer"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, delay: 0.35 }}
+          className="inline-block font-body text-xs text-offwhite/50 hover:text-offwhite/80 transition-colors mb-16"
+        >
+          Download resume (PDF)
+        </motion.a>
 
         <motion.div
           initial={{ opacity: 0 }}

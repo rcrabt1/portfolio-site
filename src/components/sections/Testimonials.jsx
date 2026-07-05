@@ -40,7 +40,7 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="bg-charcoal">
+    <section id="testimonials" className="bg-offwhite">
       <div className="max-w-5xl mx-auto px-6 py-24">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
@@ -58,14 +58,14 @@ export default function Testimonials() {
               key={t.attribution + i}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.5, delay: (i % 2) * 0.08 }}
+              viewport={{ once: true, amount: 0.1 }}
+              transition={{ duration: 0.25 }}
               className="border-l-2 border-sage pl-6 py-1"
             >
-              <p className="font-display italic text-base sm:text-lg leading-relaxed text-offwhite mb-4">
+              <p className="font-body text-base sm:text-lg leading-relaxed text-charcoal mb-4">
                 “{t.quote}”
               </p>
-              <p className="font-body text-sm text-offwhite/60">{t.attribution}</p>
+              <p className="font-body text-sm text-charcoal/60">{t.attribution}</p>
             </motion.div>
           ))}
         </div>

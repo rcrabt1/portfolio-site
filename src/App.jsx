@@ -13,9 +13,9 @@ function Home() {
     <>
       <Navbar />
       <Hero />
+      <Portfolio />
       <About />
       <Testimonials />
-      <Portfolio />
       <Contact />
       <Footer />
     </>

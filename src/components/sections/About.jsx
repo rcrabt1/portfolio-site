@@ -28,7 +28,7 @@ export default function About() {
   }, [])
 
   return (
-    <section id="about" className="bg-offwhite">
+    <section id="about" className="bg-charcoal">
       <div className="max-w-3xl mx-auto px-6 py-24">
         <motion.p
           initial={{ opacity: 0, y: 10 }}
@@ -37,25 +37,24 @@ export default function About() {
           transition={{ duration: 0.5 }}
           className="font-body text-xs font-medium uppercase tracking-[0.3em] text-sage mb-6 text-center"
         >
-          About
+          About Me
         </motion.p>
 
-        {paragraphs.map((paragraph, i) => (
-          <motion.p
-            key={paragraph.slice(0, 20)}
-            initial={{ opacity: 0, y: 10 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5, delay: i * 0.03 }}
-            className={
-              i === 0
-                ? 'font-display text-2xl sm:text-3xl leading-snug text-charcoal mb-6'
-                : 'font-body text-base leading-[1.7] text-charcoal/80 mb-6'
-            }
-          >
-            {paragraph}
-          </motion.p>
-        ))}
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.25 }}
+        >
+          {paragraphs.map((paragraph, i) => (
+            <p
+              key={paragraph.slice(0, 20)}
+              className="font-display text-xl sm:text-2xl leading-relaxed text-offwhite/90 mb-6 last:mb-0"
+            >
+              {paragraph}
+            </p>
+          ))}
+        </motion.div>
       </div>
     </section>
   )
