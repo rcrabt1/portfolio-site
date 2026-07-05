@@ -12,8 +12,6 @@ const projects = [
       "To figure out what the app actually needed to capture, I collected the existing paper forms from every business unit, mapped them side by side, and standardized where it made sense without flattening real differences between functions. For the pilot, I chose field supervisors who were already eager for something new and who other supervisors tended to listen to, a grassroots way of building adoption inside a company that was genuinely risk averse. That adoption challenge turned out to be the biggest obstacle to the product's success, bigger than anything technical.",
     outcome:
       'The tool now equips 4,000 field workers across the six state footprint. Paper checklists became structured digital observations feeding directly into trend reporting, and the company is saving an estimated $4M a year against a $700k investment.',
-    reflection:
-      'Looking back, I underestimated how hard it would be to ask field supervisors, whose top priority was safety, to trust a new way of doing the very thing that kept people safe. They could see the value, but their preference for the familiar slowed adoption more than I expected. With continued persistence, time earning trust with the field supervisors, and support from our organization\'s leadership, we succeeded in rolling it out across the full enterprise.',
     metrics: ['4,000 field workers equipped', '$4M annual savings', '$700k investment'],
     tech: ['React', 'Supabase', 'Recharts'],
     demoUrl: 'https://observations.ryancrabtree.me',
@@ -25,7 +23,6 @@ const TABS = [
   { key: 'role', label: 'Role' },
   { key: 'process', label: 'Process' },
   { key: 'outcome', label: 'Outcome' },
-  { key: 'reflection', label: 'Reflection' },
 ]
 
 function ProjectCard({ project }) {
@@ -55,16 +52,16 @@ function ProjectCard({ project }) {
             transition={{ duration: 0.25 }}
             className="overflow-hidden"
           >
-            <div className="flex gap-x-1 border-b border-hairline mb-4">
+            <div className="flex flex-wrap gap-y-1 mb-4">
               {TABS.map((tab) => (
                 <button
                   key={tab.key}
                   type="button"
                   onClick={() => setActiveTab(tab.key)}
-                  className={`font-body text-[11px] font-medium uppercase pb-2 border-b-2 whitespace-nowrap transition-colors ${
+                  className={`font-body text-[11px] font-medium uppercase whitespace-nowrap px-1 py-1 rounded-full transition-colors ${
                     activeTab === tab.key
-                      ? 'text-sage border-sage'
-                      : 'text-charcoal/40 border-transparent hover:text-charcoal/70'
+                      ? 'bg-sage text-offwhite'
+                      : 'text-charcoal/40 hover:text-charcoal/70'
                   }`}
                 >
                   {tab.label}
