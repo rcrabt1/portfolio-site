@@ -13,7 +13,7 @@ const projects = [
     outcome:
       'The tool now equips 4,000 field workers across the six state footprint. Paper checklists became structured digital observations feeding directly into trend reporting, and the company is saving an estimated $4M a year against a $700k investment.',
     metrics: ['4,000 field workers equipped', '$4M annual savings', '$700k investment'],
-    builtWith: ['Native iOS and Android apps'],
+    builtWith: ['Native iOS app', 'Native Android app'],
     demoUrl: 'https://observations.ryancrabtree.me',
   },
 ]
