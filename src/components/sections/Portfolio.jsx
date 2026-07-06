@@ -16,6 +16,20 @@ const projects = [
     builtWith: ['Native iOS app', 'Native Android app'],
     demoUrl: 'https://observations.ryancrabtree.me',
   },
+  {
+    name: 'Aftermarket Customer Portal Redesign',
+    company: 'Collins Aerospace',
+    problem:
+      'Our customers were warehouse employees at airline companies around the world, often working over spotty wifi, and pages on our B2B ordering site averaged over 11 seconds to load even on a fast connection. Purchasers stopped trusting the site to work at all. They escalated orders because they had no confidence anything would go through, and many just called in instead of ordering online. That drove up our operational costs, eroded customer confidence, and made day to day business harder than it needed to be.',
+    role: "I started by going through every complaint we'd received, along with an NPS score that was remarkably low, and got on the phone with a handful of our most frustrated customers to hear it directly from them. The roadmap at the time was full of ambitious features that looked good to leadership, but once I had real user data in hand, it was obvious that none of it mattered until the site was fast enough to use. Customers didn't want more features. They wanted the thing to load.",
+    process:
+      "I shifted the team's focus entirely to page load speed on an architecture built on a very old SAP backend, and we brought average load times down from over 11 seconds to under 2. That's not fast by consumer standards, but it was a real shift for a B2B tool, enough to earn our customers' trust back. When I talked to those same frustrated customers again, they were genuinely relieved the site worked and told me it made their jobs easier. That trust is what let us start modernizing the experience into something closer to a familiar e-commerce site, without losing the technical detail their orders actually required.",
+    outcome:
+      'Page loads that used to take over 11 seconds now finish in under 2, and NPS climbed 98 points as a direct result. More importantly, customers went back to placing orders on the site instead of calling them in, which is what let the team move on to the more ambitious ideas that had been stuck on the roadmap.',
+    metrics: ['11s to under 2s page loads', '98-point NPS lift', 'Customers back to self-service'],
+    builtWith: ['B2B e-commerce web app', 'SAP backend'],
+    demoUrl: 'https://aerospace.ryancrabtree.me',
+  },
 ]
 
 const TABS = [
