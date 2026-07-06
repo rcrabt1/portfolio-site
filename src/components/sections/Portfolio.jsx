@@ -17,7 +17,7 @@ const projects = [
     demoUrl: 'https://observations.ryancrabtree.me',
   },
   {
-    name: 'Aftermarket Customer Portal Redesign',
+    name: 'Aftermarket Portal Redesign',
     company: 'Collins Aerospace',
     problem:
       'Our customers were warehouse employees at airline companies around the world, often working over spotty wifi, and pages on our B2B ordering site averaged over 11 seconds to load even on a fast connection. Purchasers stopped trusting the site to work at all. They escalated orders because they had no confidence anything would go through, and many just called in instead of ordering online. That drove up our operational costs, eroded customer confidence, and made day to day business harder than it needed to be.',
