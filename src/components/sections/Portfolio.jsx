@@ -30,6 +30,20 @@ const projects = [
     builtWith: ['B2B e-commerce web app', 'SAP backend'],
     demoUrl: 'https://aerospace.ryancrabtree.me',
   },
+  {
+    name: 'Two-Sided HVAC Marketplace',
+    company: 'M-Tech',
+    problem:
+      "Homeowners whose AC or heating system failed had one real option: submit a lead and wait to see who called back. We had no data on who these homeowners actually were, what they needed in that moment, or how urgent it was for them. The product treated a homeowner comparing quotes for a planned replacement the same as one standing in a house with no air conditioning in July.",
+    role: "I ran structured interviews with 20 homeowners who had recently replaced an AC or heating unit, then built the product and growth strategy around what I actually heard instead of what the roadmap assumed. This covered both the homeowner-facing matching experience and the local market strategy behind it.",
+    process:
+      "The interviews surfaced three distinct personas. Roughly 70% wanted trustworthy speed to resolution. 20% wanted to compare multiple quotes and were willing to run a temporary fix, like a portable AC unit, while deciding. 10% tried a DIY repair first. We didn't build for that last group. HVAC repair often requires certification, and pointing homeowners toward DIY meant pointing them toward work they weren't qualified to do safely. The other two personas shaped the product directly into a fast-match path and a compare-quotes path. Because this is such a local decision for homeowners, we tested it in three markets, Greensboro NC, Charlotte NC, and Tampa FL, before scaling further.",
+    outcome:
+      'The matching experience and the local growth strategy behind it took HVAC.com to 300K monthly active users within six months and grew lead volume 6x year over year.',
+    metrics: ['300K MAU in 6 months', '6x YoY lead volume growth', '20 homeowner interviews', '3 test markets'],
+    builtWith: ['Consumer website', 'Contractor matching network'],
+    demoUrl: 'https://comfort.ryancrabtree.me',
+  },
 ]
 
 const TABS = [
