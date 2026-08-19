@@ -1,7 +1,5 @@
 import { useState } from 'react'
 
-const FN_URL = import.meta.env.VITE_CONTACT_FN_URL
-
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
@@ -17,7 +15,7 @@ export default function Contact() {
     setErrorMessage('')
 
     try {
-      const res = await fetch(FN_URL, {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
